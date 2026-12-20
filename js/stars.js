@@ -241,6 +241,7 @@
   let cols = 0, rows = 0, cellW = S.cellW, cellH = S.cellH;
   let dens, dens2, zb, alp, col, gly, stamp, touched, mask, nTouched = 0, frameId = 1;
   let atlas = null, aw = 0, ah = 0, padX = 0;
+  const BLOCKS = 6;                 // atlas rows are packed side by side so phones can hold it
   let T = 0;                        // simulation time in seconds
   let dark = root.getAttribute("data-theme") === "dark";
   const cam = { x: 0, y: 0, z: 0, tx: 0, ty: 0 };
@@ -350,12 +351,13 @@
   const PATHS = {
     hero:      [[1.2, -0.66], [0.4, -0.88], [-0.7, -0.72], [-1.4, 0.1]],
     topSweep:  [[1.2, -0.6], [0.5, -0.78], [-0.4, -0.7], [-1.3, -0.45]],
-    rightFall: [[0.78, -1.25], [0.95, -0.4], [0.72, 0.4], [0.9, 1.3]],
-    cornerArc: [[1.25, -0.3], [0.7, -0.75], [0.3, -0.85], [-0.2, -1.3]],
+    diagRight: [[1.25, -0.95], [0.55, -0.55], [-0.3, 0.3], [-1.35, 1.3]],
+    cornerArc: [[1.25, -0.2], [0.65, -0.55], [0.0, -0.8], [-1.3, -1.05]],
     lowSweep:  [[1.25, 0.55], [0.42, 0.82], [-0.4, 0.75], [-1.3, 0.95]],
-    leftDrop:  [[-0.7, -1.25], [-0.9, -0.4], [-0.8, 0.4], [-1.0, 1.3]],
+    diagLeft:  [[0.35, -1.3], [-0.2, -0.75], [-0.8, -0.1], [-1.35, 0.6]],
+    lowRise:   [[-1.3, 0.95], [-0.5, 0.7], [0.4, 0.75], [1.3, 0.45]],
   };
-  const PATH_BAG = ["topSweep", "topSweep", "topSweep", "rightFall", "rightFall", "rightFall", "cornerArc", "cornerArc", "lowSweep", "leftDrop"];
+  const PATH_BAG = ["topSweep", "topSweep", "topSweep", "diagRight", "diagRight", "cornerArc", "cornerArc", "lowSweep", "diagLeft", "lowRise"];
 
   function headsOnScreen() {
     let n = 0;
@@ -379,6 +381,9 @@
       s.ctrl[i * 3 + 1] = (path[i][1] + (rand() * 2 - 1) * j) * spanY(z);
       s.ctrl[i * 3 + 2] = z;
     }
+    // On tall phone screens, flatten the climb/fall so every star still travels sideways or diagonally
+    const squash = Math.min(1, (W / H) * 1.15);
+    for (let i = 1; i < 4; i++) s.ctrl[i * 3 + 1] = s.ctrl[1] + (s.ctrl[i * 3 + 1] - s.ctrl[1]) * squash;
     s.on = true; s.hero = hero; s.t0 = T; s.z0 = z0;
     s.dur = hero ? 4.6 : range(3.6, 5.2) + (z0 - 7) * 0.14;
     s.scale = (hero ? 1.25 : range(0.6, 1.0)) * (W < 600 ? 0.7 : 1);
@@ -751,7 +756,7 @@
       if (zb[c] < 9 && sh < 2 && d2 > 0.5) sh++;
       const row = (col[c] * SHADES + sh) * NA + lv;
       const x = c % cols, y = (c / cols) | 0;
-      ctx.drawImage(atlas, gi * aw, row * ah, aw, ah, x * cwD - padX, y * chD, aw, ah);
+      ctx.drawImage(atlas, ((row % BLOCKS) * CHARS.length + gi) * aw, Math.floor(row / BLOCKS) * ah, aw, ah, x * cwD - padX, y * chD, aw, ah);
     }
   }
 
@@ -773,8 +778,9 @@
     aw = Math.ceil(cwD * 1.8); ah = Math.ceil(chD);
     padX = (aw - cwD) / 2;
     atlas = document.createElement("canvas");
-    atlas.width = aw * CHARS.length;
-    atlas.height = ah * COLORS.length * SHADES * ALPHAS.length;
+    const totalRows = COLORS.length * SHADES * ALPHAS.length;
+    atlas.width = aw * CHARS.length * BLOCKS;
+    atlas.height = ah * Math.ceil(totalRows / BLOCKS);
     const a = atlas.getContext("2d");
     a.textAlign = "center";
     a.textBaseline = "middle";
@@ -783,11 +789,12 @@
         const li = row % ALPHAS.length, sh = Math.floor(row / ALPHAS.length) % SHADES, ci = Math.floor(row / (ALPHAS.length * SHADES));
         a.globalAlpha = ALPHAS[li];
         a.fillStyle = shadeColor(COLORS[ci], sh, dark);
-        const y = row * ah + ah / 2;
+        const y = Math.floor(row / BLOCKS) * ah + ah / 2;
+        const x0 = (row % BLOCKS) * CHARS.length * aw;
         for (let g = 0; g < CHARS.length; g++) {
           const celestial = g >= RAMP_N;
           a.font = `${dark ? 500 : 700} ${(celestial ? S.font * 1.05 : S.font) * dpr}px ${CONFIG.font}`;
-          a.fillText(CHARS[g], g * aw + aw / 2, y + dpr * 0.5);
+          a.fillText(CHARS[g], x0 + g * aw + aw / 2, y + dpr * 0.5);
         }
       }
     }

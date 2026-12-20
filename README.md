@@ -1,4 +1,4 @@
-# Naomi Rohra — portfolio
+# Naomika Rohra — portfolio
 
 A hand-built static site: plain HTML, CSS and JavaScript. There's no build step and no framework, so editing a file and refreshing the page is all it takes.
 
