@@ -1,8 +1,7 @@
 /* ==========================================================================
-   Main — nav menu, nav background on scroll, active link, footer year.
+   Main: phone menu, active link, footer year.
    ========================================================================== */
 (function () {
-  const nav = document.querySelector(".nav");
   const toggle = document.getElementById("nav-toggle");
   const links = document.getElementById("nav-links");
 
@@ -19,9 +18,6 @@
     toggle.setAttribute("aria-expanded", "false");
   }));
 
-  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 20);
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
 
   const navLinks = Array.from(links.querySelectorAll("a"));
   const spy = new IntersectionObserver((entries) => {

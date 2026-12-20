@@ -824,7 +824,10 @@
         const nx = ((x + 0.5) * cellW - halfW) / Math.max(W * 0.36, 230);
         const ny = ((y + 0.5) * cellH - halfH) / Math.max(H * 0.27, 210);
         const e = Math.sqrt(nx * nx + ny * ny);
-        mask[y * cols + x] = 1 - CONFIG.clearCentre * (1 - smoothstep(0.5, 1.25, e));
+        let m = 1 - CONFIG.clearCentre * (1 - smoothstep(0.5, 1.25, e));
+        // keep the nav tabs at the top readable too
+        if (W > 720) m *= 0.3 + 0.7 * smoothstep(36, 84, (y + 0.5) * cellH);
+        mask[y * cols + x] = m;
       }
     }
     buildAtlas();
