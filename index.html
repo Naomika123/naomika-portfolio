@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Naomi Rohra — portfolio</title>
-  <meta name="description" content="Naomi Rohra's portfolio: projects, work, and photos from the film roll." />
-  <meta name="theme-color" content="#ecebe7" />
+  <title>Naomi Rohra</title>
+  <meta name="description" content="Naomi Rohra: engineering, design and photography at the University of Waterloo." />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700&family=Special+Elite&family=Reenie+Beanie&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet" />
 
-  <!-- Pick the theme before the page paints, so there is no flash -->
+  <!-- Pick light or dark before the page paints, so there is no flash -->
   <script>
     (function () {
       var d = document.documentElement, t = d.getAttribute("data-theme");
@@ -25,18 +25,6 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- Paper effects used by the CSS: torn edges and rough cut edges -->
-  <svg class="fx" aria-hidden="true" width="0" height="0">
-    <filter id="torn" x="-5%" y="-20%" width="110%" height="140%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.045 0.09" numOctaves="4" seed="7" result="n" />
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" />
-    </filter>
-    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.25" numOctaves="2" seed="2" result="n" />
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
-    </filter>
-  </svg>
-
   <a class="skip" href="#about">Skip to content</a>
 
   <!-- ================= NAV ================= -->
@@ -61,71 +49,43 @@
 
   <main>
     <!-- ================= HERO =================
-         Everything with data-sticker can be dragged.
-         data-x / data-y = starting spot in % of the section, data-r = rotation (deg).
-         data-mx / data-my = starting spot on phones. -->
-    <section class="hero board" id="top">
+         The shooting stars are drawn by js/stars.js on the canvas below. -->
+    <section class="hero" id="top">
+      <canvas class="hero__stars" id="stars" aria-hidden="true"></canvas>
       <div class="hero__text">
         <h1 class="hero__name"><span class="drop">N</span>aomi Rohra</h1>
         <p class="hero__sub">Engineering, design and photography<br />University of Waterloo</p>
         <p class="hero__links"><a href="#projects">Projects</a><a href="#work">Experience</a><a href="#film">Film roll</a><a href="#contact">Contact</a></p>
       </div>
-
-      <img class="sticker obj" style="--w: 250px" src="assets/objects/cassette.webp" alt="" draggable="false" data-sticker data-x="62" data-y="12" data-r="-7" data-mx="44" data-my="58" />
-      <img class="sticker obj" style="--w: 190px" src="assets/objects/cd.webp" alt="" draggable="false" data-sticker data-x="80" data-y="34" data-r="0" data-mx="4" data-my="66" />
-      <img class="sticker obj" style="--w: 128px" src="assets/objects/keycap.webp" alt="" draggable="false" data-sticker data-x="56" data-y="58" data-r="8" data-mx="70" data-my="80" />
-      <img class="sticker obj" style="--w: 250px" src="assets/objects/ticket.webp" alt="" draggable="false" data-sticker data-x="72" data-y="72" data-r="5" data-mx="30" data-my="84" />
-      <img class="sticker obj" style="--w: 170px" src="assets/objects/locket.webp" alt="" draggable="false" data-sticker data-x="86" data-y="6" data-r="10" data-mx="58" data-my="43" />
-      <img class="sticker obj" style="--w: 120px" src="assets/objects/flower.webp" alt="" draggable="false" data-sticker data-x="50" data-y="20" data-r="-14" data-mx="76" data-my="38" />
-
-      <figure class="sticker polaroid" data-sticker data-x="66" data-y="38" data-r="-4" data-mx="58" data-my="60">
-        <span class="tape" aria-hidden="true"></span>
-        <div class="halftone"><img src="assets/gallery/photo-1.svg" alt="Placeholder for a photo of you" draggable="false" /></div>
-        <figcaption>this is me!</figcaption>
-      </figure>
-
-      <div class="sticker scrap-note" data-sticker data-x="34" data-y="80" data-r="-3" data-mx="4" data-my="50">
-        <p>psst, you can pick up anything on this page and move it</p>
-      </div>
-
-      <p class="hero__hint">Scroll to explore</p>
-      <button class="tidy" type="button" data-tidy>Tidy up</button>
+      <a class="hero__hint" href="#about">Scroll to explore</a>
     </section>
-
-    <!-- Masking-tape ticker: grab it and throw it -->
-    <div class="tape-ticker" data-ticker data-speed="0.45" data-direction="-1">
-      <div class="tape-ticker__track">
-        <span>designer</span><span>engineer</span><span>photographer</span><span>matcha enjoyer</span><span>always making something</span>
-      </div>
-    </div>
 
     <!-- ================= ABOUT ================= -->
-    <section class="section about board" id="about">
-      <h2 class="cut"><span>About me</span></h2>
-      <div class="about__grid">
-        <div class="notebook">
-          <p class="notebook__lead">Hi, I'm Naomi.</p>
-          <p>Write two or three sentences about yourself here: what you study, what you can't stop thinking about, and the kind of work you want to do next.</p>
-          <p>Add a second short paragraph for the things that make you, you: hobbies, a place you love, the last thing you made just for fun.</p>
-        </div>
-        <ul class="strips" aria-label="Tools I use">
+    <section class="section" id="about">
+      <h2 class="section__title">About</h2>
+      <div class="section__body about">
+        <p class="about__lead">Hi, I'm Naomi.</p>
+        <p>Write two or three sentences about yourself here: what you study, what you can't stop thinking about, and the kind of work you want to do next.</p>
+        <p>Add a second short paragraph for the things that make you, you: hobbies, a place you love, the last thing you made just for fun.</p>
+        <h3 class="about__label">Tools I use</h3>
+        <ul class="tools">
           <li>Python</li>
           <li>JavaScript</li>
+          <li>React</li>
           <li>Figma</li>
           <li>CAD</li>
-          <li>React</li>
-          <li>film photography</li>
+          <li>Film photography</li>
         </ul>
       </div>
-      <img class="sticker obj" style="--w: 110px" src="assets/objects/flower.webp" alt="" draggable="false" data-sticker data-x="86" data-y="6" data-r="18" data-mx="74" data-my="1" />
     </section>
 
-    <!-- ================= EXPERIENCE (ticket stubs) ================= -->
-    <section class="section work" id="work">
-      <h2 class="cut cut--blue"><span>Where I've been</span></h2>
-      <ol class="tickets">
+    <!-- ================= EXPERIENCE ================= -->
+    <section class="section" id="work">
+      <h2 class="section__title">Experience</h2>
+      <ol class="section__body jobs">
         <li class="job">
-          <div class="job__main">
+          <p class="job__when">May–Aug 2026<br /><span>Co-op</span></p>
+          <div>
             <h3>Your Role</h3>
             <p class="job__where">Company Name</p>
             <ul>
@@ -135,10 +95,10 @@
             </ul>
             <p class="job__tags">React, Firebase, Figma</p>
           </div>
-          <div class="job__stub"><span>May–Aug</span><b>2026</b><small>co-op</small></div>
         </li>
-        <li class="job job--pink">
-          <div class="job__main">
+        <li class="job">
+          <p class="job__when">Sep–Dec 2025<br /><span>Part-time</span></p>
+          <div>
             <h3>Your Role</h3>
             <p class="job__where">Another Company</p>
             <ul>
@@ -147,112 +107,86 @@
             </ul>
             <p class="job__tags">Python, SQL</p>
           </div>
-          <div class="job__stub"><span>Sep–Dec</span><b>2025</b><small>part-time</small></div>
         </li>
-        <li class="job job--blue">
-          <div class="job__main">
+        <li class="job">
+          <p class="job__when">2024–2029<br /><span>School</span></p>
+          <div>
             <h3>University of Waterloo</h3>
             <p class="job__where">BASc, your program</p>
             <ul>
               <li>Design teams, clubs, awards or courses you loved.</li>
             </ul>
           </div>
-          <div class="job__stub"><span>2024–</span><b>2029</b><small>school</small></div>
         </li>
       </ol>
     </section>
 
     <!-- ================= PROJECTS ================= -->
-    <section class="section projects board" id="projects">
-      <h2 class="cut cut--pink"><span>Things I've made</span></h2>
-      <div class="cards">
-        <article class="card">
-          <span class="tape" aria-hidden="true"></span>
+    <section class="section" id="projects">
+      <h2 class="section__title">Projects</h2>
+      <div class="section__body projects">
+        <article class="project">
           <img src="assets/images/project-1.svg" alt="Screenshot of project one" loading="lazy" />
           <h3>Project One</h3>
-          <p class="card__hand">a one-line description</p>
-          <dl>
-            <dt>What</dt><dd>The problem you set out to solve.</dd>
-            <dt>How</dt><dd>The tools and approach you used.</dd>
-            <dt>Result</dt><dd>What happened. Numbers help.</dd>
-          </dl>
-          <p class="card__links"><a href="#" target="_blank" rel="noopener">See the code</a><a href="#" target="_blank" rel="noopener">Try the demo</a></p>
+          <p>The problem you set out to solve, how you built it, and what happened. Numbers help.</p>
+          <p class="project__links"><a href="#" target="_blank" rel="noopener">Code</a><a href="#" target="_blank" rel="noopener">Live demo</a></p>
         </article>
-        <article class="card">
-          <span class="tape" aria-hidden="true"></span>
+        <article class="project">
           <img src="assets/images/project-2.svg" alt="Screenshot of project two" loading="lazy" />
           <h3>Project Two</h3>
-          <p class="card__hand">a one-line description</p>
-          <dl>
-            <dt>What</dt><dd>The problem you set out to solve.</dd>
-            <dt>How</dt><dd>The tools and approach you used.</dd>
-            <dt>Result</dt><dd>What happened. Numbers help.</dd>
-          </dl>
-          <p class="card__links"><a href="#" target="_blank" rel="noopener">See the code</a></p>
+          <p>The problem you set out to solve, how you built it, and what happened. Numbers help.</p>
+          <p class="project__links"><a href="#" target="_blank" rel="noopener">Code</a></p>
         </article>
-        <article class="card">
-          <span class="tape" aria-hidden="true"></span>
+        <article class="project">
           <img src="assets/images/project-3.svg" alt="Photo of project three" loading="lazy" />
           <h3>Project Three</h3>
-          <p class="card__hand">a one-line description</p>
-          <dl>
-            <dt>What</dt><dd>The problem you set out to solve.</dd>
-            <dt>How</dt><dd>The tools and approach you used.</dd>
-            <dt>Result</dt><dd>What happened. Numbers help.</dd>
-          </dl>
-          <p class="card__links"><a href="#" target="_blank" rel="noopener">See the photos</a></p>
+          <p>The problem you set out to solve, how you built it, and what happened. Numbers help.</p>
+          <p class="project__links"><a href="#" target="_blank" rel="noopener">Photos</a></p>
         </article>
       </div>
-      <img class="sticker obj" style="--w: 120px" src="assets/objects/keycap.webp" alt="" draggable="false" data-sticker data-x="84" data-y="2" data-r="-10" data-mx="70" data-my="1" />
     </section>
 
     <!-- ================= FILM ROLL ================= -->
     <section class="section film" id="film">
-      <h2 class="cut cut--yellow"><span>From the film roll</span></h2>
-      <p class="film__hint">Drag the strip sideways. Click a frame to see it bigger.</p>
+      <h2 class="section__title">Film roll</h2>
+      <p class="section__body film__hint">Drag the strip sideways. Click a frame to see it bigger.</p>
 
-      <div class="roll">
-        <img class="canister" src="assets/objects/canister.webp" alt="" />
-        <div class="strip" id="strip" tabindex="0" aria-label="Film strip of photos. Use the left and right arrow keys to scroll.">
-          <ul class="strip__track" id="strip-track">
-            <!-- Replace these with your photos (assets/gallery/). Keep alt and data-caption updated. -->
-            <li class="frame"><img src="assets/gallery/photo-1.svg" alt="Photo 1" data-caption="Toronto, 2026" draggable="false" /><span>1</span></li>
-            <li class="frame"><img src="assets/gallery/photo-2.svg" alt="Photo 2" data-caption="Waterloo, 2025" draggable="false" /><span>2</span></li>
-            <li class="frame"><img src="assets/gallery/photo-3.svg" alt="Photo 3" data-caption="Kyoto, 2025" draggable="false" /><span>3</span></li>
-            <li class="frame"><img src="assets/gallery/photo-4.svg" alt="Photo 4" data-caption="Lake Ontario, 2025" draggable="false" /><span>4</span></li>
-            <li class="frame"><img src="assets/gallery/photo-5.svg" alt="Photo 5" data-caption="Montréal, 2024" draggable="false" /><span>5</span></li>
-            <li class="frame"><img src="assets/gallery/photo-6.svg" alt="Photo 6" data-caption="Home, 2024" draggable="false" /><span>6</span></li>
-            <li class="frame"><img src="assets/gallery/photo-7.svg" alt="Photo 7" data-caption="Vancouver, 2024" draggable="false" /><span>7</span></li>
-            <li class="frame"><img src="assets/gallery/photo-8.svg" alt="Photo 8" data-caption="Somewhere new" draggable="false" /><span>8</span></li>
-          </ul>
-        </div>
+      <div class="strip" id="strip" tabindex="0" aria-label="Film strip of photos. Use the left and right arrow keys to scroll.">
+        <ul class="strip__track" id="strip-track">
+          <!-- Replace these with your photos (assets/gallery/). Keep alt and data-caption updated. -->
+          <li class="frame"><img src="assets/gallery/photo-1.svg" alt="Photo 1" data-caption="Toronto, 2026" draggable="false" /><span>1</span></li>
+          <li class="frame"><img src="assets/gallery/photo-2.svg" alt="Photo 2" data-caption="Waterloo, 2025" draggable="false" /><span>2</span></li>
+          <li class="frame"><img src="assets/gallery/photo-3.svg" alt="Photo 3" data-caption="Kyoto, 2025" draggable="false" /><span>3</span></li>
+          <li class="frame"><img src="assets/gallery/photo-4.svg" alt="Photo 4" data-caption="Lake Ontario, 2025" draggable="false" /><span>4</span></li>
+          <li class="frame"><img src="assets/gallery/photo-5.svg" alt="Photo 5" data-caption="Montréal, 2024" draggable="false" /><span>5</span></li>
+          <li class="frame"><img src="assets/gallery/photo-6.svg" alt="Photo 6" data-caption="Home, 2024" draggable="false" /><span>6</span></li>
+          <li class="frame"><img src="assets/gallery/photo-7.svg" alt="Photo 7" data-caption="Vancouver, 2024" draggable="false" /><span>7</span></li>
+          <li class="frame"><img src="assets/gallery/photo-8.svg" alt="Photo 8" data-caption="Somewhere new" draggable="false" /><span>8</span></li>
+        </ul>
       </div>
     </section>
 
     <!-- ================= CONTACT ================= -->
-    <section class="section contact board" id="contact">
-      <div class="envelope">
-        <div class="envelope__stamp" aria-hidden="true"><img src="assets/objects/flower.webp" alt="" /></div>
-        <h2>Write to me</h2>
+    <section class="section" id="contact">
+      <h2 class="section__title">Contact</h2>
+      <div class="section__body contact">
         <p>I'm always up for a chat about co-ops, projects, or a good photo spot.</p>
-        <ul class="envelope__links">
-          <li><a href="mailto:you@example.com">you@example.com</a></li>
+        <a class="contact__email" href="mailto:you@example.com">you@example.com</a>
+        <ul class="contact__links">
           <li><a href="https://linkedin.com/in/your-handle" target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a href="https://github.com/your-handle" target="_blank" rel="noopener">GitHub</a></li>
           <li><a href="https://instagram.com/your-handle" target="_blank" rel="noopener">Instagram</a></li>
           <li><a href="assets/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
         </ul>
       </div>
-      <img class="sticker obj" style="--w: 220px" src="assets/objects/ticket.webp" alt="" draggable="false" data-sticker data-x="74" data-y="6" data-r="9" data-mx="46" data-my="1" />
-      <img class="sticker obj" style="--w: 160px" src="assets/objects/locket.webp" alt="" draggable="false" data-sticker data-x="4" data-y="64" data-r="-12" data-mx="60" data-my="84" />
     </section>
   </main>
 
   <footer class="footer">
-    <p>© <span id="year">2026</span> Naomi Rohra. Glued together by hand.</p>
+    <p>© <span id="year">2026</span> Naomi Rohra</p>
   </footer>
 
-  <!-- Lightbox -->
+  <!-- Photo viewer for the film roll -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
     <button class="lightbox__close" id="lb-close" aria-label="Close photo">×</button>
     <button class="lightbox__nav lightbox__prev" id="lb-prev" aria-label="Previous photo">‹</button>
@@ -264,8 +198,7 @@
   </div>
 
   <script src="js/theme.js"></script>
-  <script src="js/stickers.js"></script>
-  <script src="js/ticker.js"></script>
+  <script src="js/stars.js"></script>
   <script src="js/filmroll.js"></script>
   <script src="js/main.js"></script>
 </body>
