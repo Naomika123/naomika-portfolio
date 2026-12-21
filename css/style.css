@@ -174,12 +174,10 @@ h1, h2, h3, p { margin: 0; }
 .title-stars .t { color: var(--title); text-shadow: 0 0 12px color-mix(in srgb, var(--title) 60%, transparent); }
 
 /* Section title colours: each title has its own colour from the star palette,
-   a soft offset shadow in its accent colour, and a glow underneath for depth */
+   and a soft glow around it */
 .section__title {
   color: var(--title, var(--gold));
-  text-shadow:
-    0.035em 0.04em 0 color-mix(in srgb, var(--accent) 38%, transparent),
-    0 0.12em 0.32em color-mix(in srgb, var(--title) 28%, transparent);
+  text-shadow: 0 0 0.28em color-mix(in srgb, var(--title) 38%, transparent);
 }
 #about    { --title: #D6A63C; --accent: #EE9CC0; }
 #work     { --title: #E27AA7; --accent: #F0BC63; }

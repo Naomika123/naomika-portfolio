@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#f1ddcf"/><text x="32" y="47" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="42" fill="#141414">N</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="8" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#EBC45B"/>
+      <stop offset="0.5" stop-color="#ECA5C4"/>
+      <stop offset="1" stop-color="#8AA6EE"/>
+    </linearGradient>
+  </defs>
+  <!-- big four-point sparkle -->
+  <path d="M28 4 C30.5 20 33 24.5 50 28 C33 31.5 30.5 36 28 52 C25.5 36 23 31.5 6 28 C23 24.5 25.5 20 28 4 Z" fill="url(#g)"/>
+  <!-- small sparkle -->
+  <path d="M50 40 C50.9 46 52 47.1 58 48 C52 48.9 50.9 50 50 56 C49.1 50 48 48.9 42 48 C48 47.1 49.1 46 50 40 Z" fill="#B497E8"/>
+  <circle cx="52" cy="12" r="2.6" fill="#EBC45B"/>
+</svg>
