@@ -10,7 +10,9 @@
     perPixel: 1 / 2600,          // how many stars per square pixel of area
     brightness: 1.4,             // 0.5 = fainter, 1.5 = brighter
     colours: ["#C99A38", "#EBC45B", "#FBE29A", "#FFD5BA", "#F6C4D9", "#ECA5C4", "#B497E8", "#8AA6EE"],
-    parallax: 10,                // px the nearest stars move with the mouse
+    parallax: 10,
+    underText: 0.12,             // how bright stars are behind words (0 = hidden, 1 = full)
+    textSelector: ".section__title, .film__hint, .contact p, .contact__email, .contact__links a, .footer p",                // px the nearest stars move with the mouse
   };
   const from = document.getElementById("film");
   const to = document.querySelector(".footer") || document.getElementById("contact");
@@ -29,7 +31,7 @@
   const rand = () => { seed = (seed + 0x6d2b79f5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const rr = (a, b) => a + (b - a) * rand();
 
-  let W = 0, H = 0, dpr = 1, stars = [], lines = [];
+  let W = 0, H = 0, dpr = 1, stars = [], lines = [], textBoxes = [];
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
 
   function layout() {
@@ -39,6 +41,13 @@
     dpr = Math.min(2, window.devicePixelRatio || 1);
     canvas.style.top = top + "px"; canvas.style.height = H + "px";
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    // boxes around the words, in canvas coordinates, so stars behind text can be dimmed
+    const pad = 16;
+    textBoxes = [];
+    document.querySelectorAll(CONFIG.textSelector).forEach((el) => {
+      if (!from.contains(el) && !to.contains(el) && !el.closest("#contact")) return;
+      for (const r of el.getClientRects()) textBoxes.push([r.left - pad, r.top + scrollY - top - pad, r.right + pad, r.bottom + scrollY - top + pad]);
+    });
     build();
     draw(performance.now() / 1000);
   }
@@ -69,6 +78,12 @@
         prev = s;
       }
     }
+    for (const st of stars) st.dim = behindText(st.x, st.y) ? CONFIG.underText : 1;
+  }
+
+  function behindText(x, y) {
+    for (const b of textBoxes) if (x > b[0] && x < b[2] && y > b[1] && y < b[3]) return true;
+    return false;
   }
 
   function draw(t) {
@@ -81,12 +96,13 @@
     ctx.fillStyle = dark ? "rgba(251,226,154,0.22)" : "rgba(201,154,56,0.28)";
     ctx.font = '9px ui-monospace, Menlo, Consolas, monospace';
     for (const [a, b] of lines) {
+      if (a.dim < 1 || b.dim < 1) continue;
       const o = off(1), steps = Math.floor(Math.hypot(b.x - a.x, b.y - a.y) / 9);
       for (let s = 1; s < steps; s++) ctx.fillText("·", a.x + (b.x - a.x) * s / steps + mouse.x * o, a.y + (b.y - a.y) * s / steps + mouse.y * o);
     }
     for (const s of stars) {
       const tw = reduce ? 1 : 1 - s.amp + s.amp * (0.5 + 0.5 * Math.sin(t * s.f + s.p));
-      ctx.globalAlpha = Math.min(1, s.a * tw * k);
+      ctx.globalAlpha = Math.min(1, s.a * tw * k) * s.dim;
       ctx.fillStyle = s.colour;
       ctx.font = `${s.size}px ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace`;
       const o = off(s.layer);
