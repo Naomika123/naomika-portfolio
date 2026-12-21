@@ -17,7 +17,7 @@ The hero is a 3D universe of shooting stars drawn entirely in tiny gold and pink
 | The shooting stars (speed, colours, how many, how clear the middle is) | `js/stars.js` | The `CONFIG` block at the top |
 | The film roll and photo viewer | `js/filmroll.js` | Photos and captions are in `index.html` |
 | Light / dark switch | `js/theme.js` | |
-| Little ASCII stars next to section titles | `js/ascii-stars.js` | The `SHAPES` list at the top |
+| Little stars next to section titles | `js/ascii-stars.js` | The `CLUSTERS` list at the top |
 | Gold highlighted words | `index.html` | Wrap words in `<span class="gold">…</span>` |
 | Nav menu, active link, footer year | `js/main.js` | |
 | Film roll photos | `assets/gallery/` | Swap the files, then update `src`, `alt` and `data-caption` in `index.html` |

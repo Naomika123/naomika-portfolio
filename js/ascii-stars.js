@@ -1,65 +1,26 @@
 /* ==========================================================================
-   Little still ASCII stars next to each section title, in the same
-   gold → pink colours as the shooting stars in the hero.
-   To remove one, delete the section__title class from that heading
-   (or delete this file's <script> line in index.html to remove them all).
+   A small cluster of star characters next to each section title,
+   in the same gold → pink colours as the shooting stars in the hero.
+   Change the CLUSTERS list to change the characters or colours.
+   Delete this file's <script> line in index.html to remove them all.
    ========================================================================== */
 (function () {
-  // Two shapes, used in turn. Spaces are empty.
-  const SHAPES = [
-    [
-      "      .      ",
-      "      :      ",
-      "      +   ·  ",
-      "     .*.     ",
-      "    :x#x:    ",
-      ".:-+*#@#*+-:.",
-      "    :x#x:    ",
-      "     '*'     ",
-      "  ✦   +      ",
-      "      :      ",
-      "      .      ",
-    ],
-    [
-      "  ·      .   ",
-      "     .       ",
-      " .   :    ✧  ",
-      "   . * .     ",
-      "  -=x#x=-    ",
-      ".:+*%@%*+:.  ",
-      "  -=x#x=-    ",
-      "   ' * '     ",
-      "     :       ",
-      "     .     · ",
-    ],
+  // [character, colour, size (em of the title), x offset (em), y offset (em)]
+  const CLUSTERS = [
+    [["✦", "#C99A38", 0.4, 0, 0.02], ["✧", "#ECA5C4", 0.24, 0.5, -0.14], ["·", "#EBC45B", 0.34, 0.36, 0.36]],
+    [["✦", "#C99A38", 0.36, 0, 0.06], ["⋆", "#ECA5C4", 0.32, 0.44, 0.16], ["✧", "#EBC45B", 0.2, 0.3, -0.26]],
   ];
-  // champagne gold → golden → peach → blush → rose
-  const STOPS = [[201, 154, 56], [235, 196, 91], [255, 213, 186], [246, 196, 217], [236, 165, 196]];
-  const colour = (t) => {
-    const x = Math.min(0.999, Math.max(0, t)) * (STOPS.length - 1);
-    const i = Math.floor(x), f = x - i, a = STOPS[i], b = STOPS[i + 1];
-    return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(",")})`;
-  };
-
   document.querySelectorAll(".section__title").forEach((title, n) => {
-    const shape = SHAPES[n % SHAPES.length];
-    // the densest character marks the centre
-    let cy = 0, cx = 0;
-    shape.forEach((row, y) => { const x = row.indexOf("@"); if (x > -1) { cy = y; cx = x; } });
-    const maxR = Math.hypot(shape[0].length / 2, shape.length);
-    const pre = document.createElement("span");
-    pre.className = "ascii-star";
-    pre.setAttribute("aria-hidden", "true");
-    shape.forEach((row, y) => {
-      [...row].forEach((ch, x) => {
-        if (ch === " ") { pre.append(" "); return; }
-        const s = document.createElement("span");
-        s.textContent = ch;
-        s.style.color = colour(Math.hypot((x - cx) * 0.6, y - cy) / (maxR * 0.55));
-        pre.append(s);
-      });
-      pre.append("\n");
+    const box = document.createElement("span");
+    box.className = "title-stars";
+    box.setAttribute("aria-hidden", "true");
+    CLUSTERS[n % CLUSTERS.length].forEach(([ch, colour, size, x, y]) => {
+      const s = document.createElement("span");
+      s.textContent = ch;
+      // offsets are in title-size em, so divide by this character's own size
+      s.style.cssText = `color:${colour};font-size:${size}em;left:${x / size}em;top:${y / size}em`;
+      box.append(s);
     });
-    title.append(pre);
+    title.append(box);
   });
 })();
