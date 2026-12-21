@@ -34,7 +34,8 @@
     camera: { fov: 1.0, parallaxX: 0.55, parallaxY: 0.35, ease: 0.045 },
     desktop: { font: 9, cellW: 6, cellH: 10, maxStars: 6, starPoints: 1400, trailPoints: 900, background: 360, dust: 1800, fps: 60 },
     mobile:  { font: 8, cellW: 5, cellH: 9,  maxStars: 3, starPoints: 900,  trailPoints: 520, background: 250, dust: 700,  fps: 30 },
-    spawnEvery: [2.2, 3.4],               // seconds between new stars after the intro
+    speed: 0.5,                           // 1 = original pace, lower = slower shooting stars
+    spawnEvery: [3.6, 5.6],               // seconds between new stars after the intro
     clearCentre: 0.78,                    // how much the middle (behind the name) is faded, 0 to 1
     cursorRadius: 200,                    // px around the cursor that particles drift away from
   };
@@ -251,7 +252,7 @@
   const GEOMS = [];
   for (let i = 0; i < 6; i++) GEOMS.push(buildStarGeometry(i % 2 === 0 ? 5 : 4, S.starPoints));
 
-  const HIST = 260;                 // 60 samples a second, a bit over 4 seconds
+  const HIST = 330;                 // 60 samples a second, 5.5 seconds
   const SLOTS = S.maxStars + 3;
   const stars = [];
   for (let i = 0; i < SLOTS; i++) {
@@ -385,9 +386,9 @@
     const squash = Math.min(1, (W / H) * 1.15);
     for (let i = 1; i < 4; i++) s.ctrl[i * 3 + 1] = s.ctrl[1] + (s.ctrl[i * 3 + 1] - s.ctrl[1]) * squash;
     s.on = true; s.hero = hero; s.t0 = T; s.z0 = z0;
-    s.dur = hero ? 4.6 : range(3.6, 5.2) + (z0 - 7) * 0.14;
+    s.dur = (hero ? 4.6 : range(3.6, 5.2) + (z0 - 7) * 0.14) / CONFIG.speed;
     s.scale = (hero ? 1.25 : range(0.6, 1.0)) * (W < 600 ? 0.7 : 1);
-    s.trailLen = hero ? 1.9 : range(1.1, 2.0);
+    s.trailLen = (hero ? 1.9 : range(1.1, 2.0)) / CONFIG.speed;
     s.geo = GEOMS[hero ? 0 : Math.floor(rand() * GEOMS.length)];
     s.ax = 0; s.ay = 0; s.az = rand() * 6.28;
     s.tilt = hero ? 0.55 : range(0.3, 0.6);
@@ -488,7 +489,7 @@
   }
 
   // Intro: awakening, the first star, more stars, a stardust bloom, then the ongoing universe
-  const INTRO = [2.0, 4.1, 4.8, 5.6, 6.4];
+  const INTRO = [2.0, 5.0, 6.6, 8.2, 9.8];
   const BLOOMS = [7.2, 8.0, 8.8, 9.6];
   let introIdx = 0, bloomIdx = 0, nextSpawn = 10.4, nextBloom = 13;
 

@@ -19,8 +19,8 @@
   --serif: "Instrument Serif", "Times New Roman", serif;
   --sans: "Manrope", system-ui, sans-serif;
 
-  --max: 1440px;
-  --pad: clamp(20px, 5vw, 64px);
+  --max: 1840px;
+  --pad: clamp(20px, 5vw, 96px);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light;
 }
@@ -160,9 +160,13 @@ h1, h2, h3, p { margin: 0; }
 .section__title { margin-bottom: 12px; }
 
 /* About */
-.about { max-width: none; }
-.about p + p { margin-top: 1em; }
-.about .about__lead { font-family: var(--serif); font-size: 34px; line-height: 1.15; margin-bottom: 0.6em; }
+.about { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(220px, 1fr); gap: clamp(40px, 7vw, 140px); align-items: center; }
+.about__text { max-width: 1150px; }
+.about__text p { font-size: clamp(17px, 1.3vw, 22px); line-height: 1.85; color: var(--ink-soft); }
+.about__text p + p { margin-top: 1em; }
+.about__side { padding-top: 10px; }
+.about__side .about__label { margin-top: 0; }
+.about .about__lead { color: var(--ink); font-family: var(--serif); font-size: 34px; line-height: 1.15; margin-bottom: 0.6em; }
 .about__label { font-size: 15px; font-weight: 700; margin: 36px 0 10px; }
 .tools { display: flex; flex-wrap: wrap; gap: 8px; }
 .tools li { font-size: 15px; padding: 5px 14px; border: 1px solid var(--line); border-radius: 999px; }
@@ -261,6 +265,8 @@ h1, h2, h3, p { margin: 0; }
   .section, .film { grid-template-columns: 1fr; padding-top: 88px; }
   .section__body { grid-column: 1; }
   .section__title + .section__body { padding-top: 0; }
+  .about { grid-template-columns: 1fr; gap: 8px; }
+  .about__side .about__label { margin-top: 28px; }
 }
 
 /* On desktop the tabs sit in the nav at the top, so the row under the name only shows on phones */
