@@ -98,71 +98,53 @@
     <!-- ================= PROJECTS ================= -->
     <section class="section" id="projects">
       <h2 class="section__title">projects</h2>
-      <p class="section__body projects__hint">click a card to flip it over.</p>
-      <!-- Each card has a front (picture + one line) and a back (the details).
-           Click or press Enter on a card to flip it. -->
+      <p class="section__body projects__hint">click a project to open it.</p>
+      <!-- Each project: the card shows the picture, name and one line.
+           Everything inside "project__details" appears in the pop-up when it's clicked. -->
       <div class="projects">
-        <article class="project" tabindex="0" role="button" aria-pressed="false" aria-label="ROM Explorer: flip for details">
-          <div class="project__inner">
-            <div class="project__face project__front">
-              <img src="assets/images/project-1.svg" alt="Screenshot of ROM Explorer" loading="lazy" />
-              <h3>ROM Explorer</h3>
-              <p>One line about what it is.</p>
-              <span class="project__flip" aria-hidden="true">more ↻</span>
-            </div>
-            <div class="project__face project__back">
-              <h3>ROM Explorer</h3>
-              <dl>
-                <dt>the problem</dt><dd>What you set out to solve, and who it was for.</dd>
-                <dt>what i built</dt><dd>How it works and the tools you used.</dd>
-                <dt>what happened</dt><dd>The result, or what you learned. Numbers help.</dd>
-              </dl>
-              <p class="project__tags">Tool, Tool, Tool</p>
-              <p class="project__links"><a href="#" target="_blank" rel="noopener">Code</a><a href="#" target="_blank" rel="noopener">Live demo</a></p>
-              <span class="project__flip" aria-hidden="true">back ↻</span>
-            </div>
+        <article class="project" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open ROM Explorer">
+          <img src="assets/images/project-1.svg" alt="Screenshot of ROM Explorer" loading="lazy" />
+          <h3>ROM Explorer</h3>
+          <p>One line about what it is.</p>
+          <span class="project__open" aria-hidden="true">open ↗</span>
+          <div class="project__details" hidden>
+            <dl>
+              <dt>the problem</dt><dd>What you set out to solve, and who it was for.</dd>
+              <dt>what i built</dt><dd>How it works and the tools you used.</dd>
+              <dt>what happened</dt><dd>The result, or what you learned. Numbers help.</dd>
+            </dl>
+            <p class="project__tags">Tool, Tool, Tool</p>
+            <p class="project__links"><a href="#" target="_blank" rel="noopener">Code</a><a href="#" target="_blank" rel="noopener">Live demo</a></p>
           </div>
         </article>
-        <article class="project" tabindex="0" role="button" aria-pressed="false" aria-label="AADCO Auto Parts: flip for details">
-          <div class="project__inner">
-            <div class="project__face project__front">
-              <img src="assets/images/project-2.svg" alt="Screenshot of AADCO Auto Parts" loading="lazy" />
-              <h3>AADCO Auto Parts</h3>
-              <p>One line about what it is.</p>
-              <span class="project__flip" aria-hidden="true">more ↻</span>
-            </div>
-            <div class="project__face project__back">
-              <h3>AADCO Auto Parts</h3>
-              <dl>
-                <dt>the problem</dt><dd>What you set out to solve, and who it was for.</dd>
-                <dt>what i built</dt><dd>How it works and the tools you used.</dd>
-                <dt>what happened</dt><dd>The result, or what you learned. Numbers help.</dd>
-              </dl>
-              <p class="project__tags">Tool, Tool, Tool</p>
-              <p class="project__links"><a href="#" target="_blank" rel="noopener">Code</a></p>
-              <span class="project__flip" aria-hidden="true">back ↻</span>
-            </div>
+        <article class="project" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open AADCO Auto Parts">
+          <img src="assets/images/project-2.svg" alt="Screenshot of AADCO Auto Parts" loading="lazy" />
+          <h3>AADCO Auto Parts</h3>
+          <p>One line about what it is.</p>
+          <span class="project__open" aria-hidden="true">open ↗</span>
+          <div class="project__details" hidden>
+            <dl>
+              <dt>the problem</dt><dd>What you set out to solve, and who it was for.</dd>
+              <dt>what i built</dt><dd>How it works and the tools you used.</dd>
+              <dt>what happened</dt><dd>The result, or what you learned. Numbers help.</dd>
+            </dl>
+            <p class="project__tags">Tool, Tool, Tool</p>
+            <p class="project__links"><a href="#" target="_blank" rel="noopener">Code</a></p>
           </div>
         </article>
-        <article class="project" tabindex="0" role="button" aria-pressed="false" aria-label="Pathwaze: flip for details">
-          <div class="project__inner">
-            <div class="project__face project__front">
-              <img src="assets/images/project-3.svg" alt="Screenshot of Pathwaze" loading="lazy" />
-              <h3>Pathwaze</h3>
-              <p>One line about what it is.</p>
-              <span class="project__flip" aria-hidden="true">more ↻</span>
-            </div>
-            <div class="project__face project__back">
-              <h3>Pathwaze</h3>
-              <dl>
-                <dt>the problem</dt><dd>What you set out to solve, and who it was for.</dd>
-                <dt>what i built</dt><dd>How it works and the tools you used.</dd>
-                <dt>what happened</dt><dd>The result, or what you learned. Numbers help.</dd>
-              </dl>
-              <p class="project__tags">Tool, Tool, Tool</p>
-              <p class="project__links"><a href="#" target="_blank" rel="noopener">Photos</a></p>
-              <span class="project__flip" aria-hidden="true">back ↻</span>
-            </div>
+        <article class="project" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Pathwaze">
+          <img src="assets/images/project-3.svg" alt="Screenshot of Pathwaze" loading="lazy" />
+          <h3>Pathwaze</h3>
+          <p>One line about what it is.</p>
+          <span class="project__open" aria-hidden="true">open ↗</span>
+          <div class="project__details" hidden>
+            <dl>
+              <dt>the problem</dt><dd>What you set out to solve, and who it was for.</dd>
+              <dt>what i built</dt><dd>How it works and the tools you used.</dd>
+              <dt>what happened</dt><dd>The result, or what you learned. Numbers help.</dd>
+            </dl>
+            <p class="project__tags">Tool, Tool, Tool</p>
+            <p class="project__links"><a href="#" target="_blank" rel="noopener">Photos</a></p>
           </div>
         </article>
       </div>
@@ -213,6 +195,19 @@
   <footer class="footer">
     <p>© <span id="year">2026</span> Naomika Rohra</p>
   </footer>
+
+  <!-- Project pop-up (filled in by js/projects.js) -->
+  <div class="peek" id="peek" role="dialog" aria-modal="true" aria-labelledby="peek-title" hidden>
+    <div class="peek__panel">
+      <button class="peek__close" id="peek-close" type="button" aria-label="Close project">×</button>
+      <div class="peek__cover" id="peek-cover"></div>
+      <div class="peek__body">
+        <h2 class="peek__title" id="peek-title"></h2>
+        <p class="peek__line" id="peek-line"></p>
+        <div id="peek-details"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- Photo viewer for the film roll -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>

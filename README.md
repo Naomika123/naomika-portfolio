@@ -22,8 +22,8 @@ The hero is a 3D universe of shooting stars drawn entirely in tiny gold and pink
 | Nav menu, active link, footer year | `js/main.js` | |
 | Film roll photos | `assets/gallery/` | Swap the files, then update `src`, `alt` and `data-caption` in `index.html` |
 | Project images, favicon | `assets/images/` | |
-| Project cards (front + back text) | `index.html` | Under `<!-- PROJECTS -->`: `project__front` is the front, `project__back` is the flipped side |
-| Card flipping | `js/projects.js` | |
+| Project cards and their pop-ups | `index.html` | Under `<!-- PROJECTS -->`: the card shows the picture, name and first line; everything in `project__details` shows in the pop-up |
+| Project pop-up | `js/projects.js` | |
 
 ### Handy star settings (`js/stars.js` → `CONFIG`)
 
