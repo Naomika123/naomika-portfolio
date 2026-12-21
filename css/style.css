@@ -248,7 +248,7 @@ h1, h2, h3, p { margin: 0; }
 .peek__cover { position: relative; overflow: hidden; background: var(--film); }
 .peek__slides { display: flex; transition: transform 0.45s var(--ease-out); }
 .peek__slide { flex: 0 0 100%; aspect-ratio: 16 / 9; }
-.peek__slide img, .peek__slide iframe { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; background: var(--line); }
+.peek__slide img, .peek__slide iframe, .peek__slide video { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; background: var(--line); }
 .peek__arrow {
   position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border: 0; border-radius: 50%;
   background: color-mix(in srgb, var(--bg) 85%, transparent); color: var(--ink); font-size: 28px; line-height: 1; cursor: pointer;
@@ -263,6 +263,10 @@ h1, h2, h3, p { margin: 0; }
 
 /* A project card playing a video instead of a picture (cropped to fill the card) */
 .project__video { position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 6px; margin-bottom: 16px; background: var(--film); }
+.project__video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; pointer-events: none; }
+.project__video:has(video) { background: #fff; }
+.peek__slide video { object-fit: contain; background: #fff; }
+.peek .project__credit { margin-top: 18px; font-size: 12px; color: var(--ink-soft); opacity: 0.8; }
 .project__video iframe { position: absolute; top: 0; left: 50%; height: 100%; width: 133.4%; transform: translateX(-50%); border: 0; pointer-events: none; }
 .peek__body { padding: 32px clamp(22px, 5vw, 56px) 44px; }
 .peek__title { font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 5vw, 56px); line-height: 1.05; }

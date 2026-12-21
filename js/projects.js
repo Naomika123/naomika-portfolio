@@ -17,12 +17,17 @@
     `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&playsinline=1&rel=0&modestbranding=1` +
     (onCard ? "&controls=0&disablekb=1" : "&controls=1");
 
+  const isFile = (v) => /\.(mp4|webm|mov)$/i.test(v);
+  const fileVideo = (card, onCard) =>
+    `<video src="${card.dataset.video}" ${card.dataset.poster ? `poster="${card.dataset.poster}"` : ""} muted autoplay loop playsinline ` +
+    (onCard ? `preload="metadata" tabindex="-1" aria-hidden="true"></video>` : `controls preload="auto"></video>`);
+
   /* Cards with data-video play that video (muted, looping) in place of their picture */
   document.querySelectorAll(".project[data-video]").forEach((card) => {
     const img = card.querySelector("img");
     const box = document.createElement("div");
     box.className = "project__video";
-    box.innerHTML = `<iframe src="${yt(card.dataset.video, true)}" title="${card.querySelector("h3").textContent} video" tabindex="-1"
+    box.innerHTML = isFile(card.dataset.video) ? fileVideo(card, true) : `<iframe src="${yt(card.dataset.video, true)}" title="${card.querySelector("h3").textContent} video" tabindex="-1"
       allow="autoplay; encrypted-media; picture-in-picture" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
     if (img) img.replaceWith(box); else card.prepend(box);
     box.dataset.alt = img ? img.alt : "";
@@ -33,7 +38,7 @@
   function buildCover(card) {
     cover.innerHTML = "";
     slides = [];
-    if (card.dataset.video) slides.push({ video: card.dataset.video });
+    if (card.dataset.video) slides.push({ video: card.dataset.video, card });
     const gallery = (card.dataset.gallery || "").split(",").map((x) => x.trim()).filter(Boolean);
     const img = card.querySelector("img");
     if (!slides.length && img) slides.push({ src: img.src, alt: img.alt });
@@ -43,7 +48,8 @@
     slides.forEach((sl) => {
       const el = document.createElement("div");
       el.className = "peek__slide";
-      el.innerHTML = sl.video
+      el.innerHTML = sl.video && isFile(sl.video) ? fileVideo(sl.card, false)
+        : sl.video
         ? `<iframe src="${yt(sl.video, false)}" title="Project video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
         : `<img src="${sl.src}" alt="${sl.alt}" />`;
       track.append(el);

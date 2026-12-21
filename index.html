@@ -101,10 +101,10 @@
       <!-- Each project: the card shows the picture, name and one line.
            Everything inside "project__details" appears in the pop-up when it's clicked. -->
       <div class="projects">
-        <!-- data-video: a YouTube video id. It plays (muted) on the card and is the first slide in the pop-up.
+        <!-- data-video: a video file (or a YouTube video id). It plays (muted, looping) on the card and is the first slide in the pop-up.
              data-gallery: more pictures for the pop-up, separated by commas. Arrows let you step through them. -->
         <article class="project" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open ROM Explorer"
-                 data-video="XtZBdxgWGfY"
+                 data-video="assets/video/rom-explorer.mp4" data-poster="assets/video/rom-explorer-poster.jpg"
                  data-gallery="assets/images/project-1.svg">
           <img src="assets/images/project-1.svg" alt="Screenshot of ROM Explorer" loading="lazy" />
           <h3>ROM Explorer</h3>
@@ -119,6 +119,7 @@
             </dl>
             <p class="project__tags">Tool, Tool, Tool</p>
             <p class="project__links"><a href="#" target="_blank" rel="noopener">Code</a><a href="#" target="_blank" rel="noopener">Live demo</a></p>
+            <p class="project__credit">museum photos in the video: Wikimedia Commons (Raysonho, Daniel MacDonald, Benson Kua, Maria Vasserman, Daderot and others), CC0 / CC BY / CC BY-SA.</p>
           </div>
         </article>
         <article class="project" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open AADCO Auto Parts">
