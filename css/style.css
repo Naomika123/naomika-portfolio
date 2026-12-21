@@ -65,12 +65,12 @@ h1, h2, h3, p { margin: 0; }
 .skip:focus { top: 12px; }
 
 /* Underline that draws in on hover, used by most links */
-.hero__links a, .nav__links a, .project__links a, .contact__links a, .contact__email {
+.hero__links a, .hero__contact a, .nav__links a, .project__links a, .contact__links a, .contact__email {
   text-decoration: none;
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
   transition: background-size 0.3s var(--ease-out);
 }
-.hero__links a:hover, .nav__links a:hover, .nav__links a.active,
+.hero__links a:hover, .hero__contact a:hover, .nav__links a:hover, .nav__links a.active,
 .project__links a:hover, .contact__links a:hover, .contact__email:hover { background-size: 100% 1px; }
 
 /* ---------- Nav ----------
@@ -124,6 +124,7 @@ h1, h2, h3, p { margin: 0; }
   line-height: 0.9; letter-spacing: -0.01em;
   margin-bottom: 0.55em;
 }
+.hero__contact { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 28px; margin: 6px 0 26px; font-weight: 500; font-size: 16px; }
 .hero__sub { font-size: clamp(17px, 1.6vw, 20px); color: var(--ink-soft); }
 .hero__links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 30px; margin-top: 32px; font-weight: 500; font-size: 16px; }
 .hero__hint {
