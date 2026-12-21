@@ -9,7 +9,7 @@
   const CONFIG = {
     perPixel: 1 / 4200,          // how many stars per square pixel of area
     brightness: 1.25,            // 0.5 = fainter, 1.5 = brighter
-    colours: ["#C99A38", "#EBC45B", "#FBE29A", "#FFD5BA", "#F6C4D9", "#ECA5C4"],
+    colours: ["#C99A38", "#EBC45B", "#FBE29A", "#FFD5BA", "#F6C4D9", "#ECA5C4", "#B497E8", "#8AA6EE"],
     parallax: 14,                // px the nearest stars move with the mouse
   };
   const from = document.getElementById("film");

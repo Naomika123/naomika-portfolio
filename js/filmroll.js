@@ -83,53 +83,7 @@
     raf = requestAnimationFrame(glide);
   });
 
-  window.addEventListener("resize", () => { x = Math.max(minX(), Math.min(0, x)); render(); measure(); });
-
-  /* ---------- motion curves ----------
-     The strip floats in a gentle wave. Dragging or flinging it makes the wave
-     bigger and pushes it along in the direction you move, and the photo
-     pieces near the cursor lift up a little. */
-  const WAVE = { idle: 7, perSpeed: 2.6, max: 46, length: 0.0062, lift: 14 };
-  let centres = [], size = 1, amp = WAVE.idle, phase = 0, hoverX = null, lastV = 0, visible = false, waveRaf = null;
-  function measure() { centres = frames.map((f) => f.offsetLeft + f.offsetWidth / 2); size = frames[0].offsetWidth / 356; }
-  measure();
-  window.addEventListener("load", measure);
-
-  function wave(now) {
-    waveRaf = null;
-    if (!visible) return;
-    waveRaf = requestAnimationFrame(wave);
-    const speed = down ? Math.abs(lastV) : Math.abs(v);
-    const target = Math.min(WAVE.max, WAVE.idle + speed * WAVE.perSpeed) * size;
-    amp += (target - amp) * (target > amp ? 0.18 : 0.04);
-    phase += 0.012 + (down ? lastV : v) * 0.02;
-    lastV *= 0.85;
-    const mid = strip.clientWidth / 2;
-    for (let i = 0; i < frames.length; i++) {
-      const cx = x + centres[i] - mid;
-      const a = cx * WAVE.length + phase + now * 0.0004;
-      const y = Math.sin(a) * amp;
-      const slope = Math.cos(a) * amp * WAVE.length;          // how steep the wave is here
-      let lift = 0;
-      if (hoverX !== null && !down) {
-        const d = (x + centres[i] - hoverX) / 260;
-        lift = Math.exp(-d * d) * WAVE.lift;
-      }
-      frames[i].style.transform = `translate3d(0,${(y - lift).toFixed(2)}px,0) rotate(${(Math.atan(slope) * 57.3).toFixed(2)}deg) scale(${(1 + lift / 400).toFixed(4)})`;
-    }
-  }
-  if (!reduce) {
-    new IntersectionObserver((es) => {
-      visible = es[0].isIntersecting;
-      if (visible && !waveRaf) waveRaf = requestAnimationFrame(wave);
-    }).observe(strip);
-    strip.addEventListener("pointermove", (e) => {
-      const r = strip.getBoundingClientRect();
-      hoverX = e.clientX - r.left;
-      if (down) lastV = v;
-    });
-    strip.addEventListener("pointerleave", () => { hoverX = null; });
-  }
+  window.addEventListener("resize", () => { x = Math.max(minX(), Math.min(0, x)); render(); });
 
   /* ---------- lightbox ---------- */
   if (!box) return;

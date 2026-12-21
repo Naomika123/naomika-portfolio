@@ -27,6 +27,8 @@
       blush: "#F6C4D9",
       rose: "#ECA5C4",
       pearl: "#FFFDF5",
+      lilac: "#B497E8",                   // pops of purple and blue, to match the section titles
+      periwinkle: "#8AA6EE",
     },
     ramp: ".,:-=+*x%#&@W",                // light → dense
     celestial: ["✦", "✧", "⋆", "✶", "·", "+"],
@@ -95,7 +97,8 @@
     const a = STOPS[k], b = STOPS[k + 1];
     COLORS.push(`rgb(${Math.round(a[0] + (b[0] - a[0]) * f)},${Math.round(a[1] + (b[1] - a[1]) * f)},${Math.round(a[2] + (b[2] - a[2]) * f)})`);
   }
-  COLORS.push(P.pearl);
+  COLORS.push(P.pearl, P.lilac, P.periwinkle);
+  const LILAC = TONES + 1, PERI = TONES + 2;
   const ALPHAS = [0.08, 0.15, 0.24, 0.35, 0.48, 0.63, 0.8, 1];
   // Depth shading: dense, near cells get a deeper shade of the same colour.
   // On white it deepens toward warm umber, on dark it lifts toward pearl.
@@ -107,6 +110,9 @@
     return `rgb(${c.map((v, i) => Math.round(v + (target[i] - v) * f)).join(",")})`;
   }
   const toneIndex = (t) => clamp(Math.round(t * (TONES - 1)), 0, TONES - 1);
+  // tones 0–1 run along the gold → rose ramp; 2 = lilac, 3 = periwinkle
+  const colourIndex = (t) => (t >= 2 ? (t >= 3 ? PERI : LILAC) : toneIndex(t));
+  const accentOr = (r, t) => (r() < 0.3 ? (r() < 0.5 ? 2 : 3) : t);
 
   const CHARS = CONFIG.ramp.split("").concat(CONFIG.celestial);
   const RAMP_N = CONFIG.ramp.length;
@@ -321,9 +327,9 @@
       let u = rr(-1.15, 1.15), v = rr(-1.15, 1.15);
       if (r() < 0.3) { const cu = rr(-1, 1), cv = rr(-1, 1); u = cu + gauss() * 0.12; v = cv + gauss() * 0.12; }
       const x = u * spanX(z), y = v * spanY(z);
-      if (layer === 0) add(x, y, z, 0, r() < 0.7 ? G.dot : -1, rr(0.25, 0.5), r() < 0.5 ? rr(0.05, 0.35) : rr(0.75, 1));
-      else if (layer === 1) add(x, y, z, 1, [G.cross, G.tiny, G.spark4o, G.dot][Math.floor(r() * 4)], rr(0.4, 0.75), rr(0, 1));
-      else add(x, y, z, 2, r() < 0.6 ? G.spark4 : G.spark6, rr(0.75, 1), rr(0, 0.3));
+      if (layer === 0) add(x, y, z, 0, r() < 0.7 ? G.dot : -1, rr(0.25, 0.5), accentOr(r, r() < 0.5 ? rr(0.05, 0.35) : rr(0.75, 1)));
+      else if (layer === 1) add(x, y, z, 1, [G.cross, G.tiny, G.spark4o, G.dot][Math.floor(r() * 4)], rr(0.4, 0.75), accentOr(r, rr(0, 1)));
+      else add(x, y, z, 2, r() < 0.6 ? G.spark4 : G.spark6, rr(0.75, 1), accentOr(r, rr(0, 0.3)));
     }
     // Constellations: small clusters joined by very faint dotted lines, kept to the outer parts
     const clusters = small ? 3 : 5;
@@ -385,7 +391,7 @@
     // On tall phone screens, flatten the climb/fall so every star still travels sideways or diagonally
     const squash = Math.min(1, (W / H) * 1.15);
     for (let i = 1; i < 4; i++) s.ctrl[i * 3 + 1] = s.ctrl[1] + (s.ctrl[i * 3 + 1] - s.ctrl[1]) * squash;
-    s.on = true; s.hero = hero; s.t0 = T; s.z0 = z0;
+    s.on = true; s.hero = hero; s.t0 = T; s.z0 = z0; s.cool = !hero && rand() < 0.45;
     s.dur = (hero ? 4.6 : range(3.6, 5.2) + (z0 - 7) * 0.14) / CONFIG.speed;
     s.scale = (hero ? 1.25 : range(0.6, 1.0)) * (W < 600 ? 0.7 : 1);
     s.trailLen = (hero ? 1.9 : range(1.1, 2.0)) / CONFIG.speed;
@@ -533,7 +539,7 @@
         const mini = rand() < 0.03;
         spawnDust(V.x + gauss() * 0.05 * sc, V.y + gauss() * 0.05 * sc, V.z,
           gauss() * 0.28 * sc, gauss() * 0.28 * sc, gauss() * 0.15 * sc,
-          range(1.4, 3.4), 0.2 + 0.8 * u, mini ? (rand() < 0.5 ? G.spark6 : G.spark4) : -1, 0.3, mini ? 0.8 : range(0.3, 0.6));
+          range(1.4, 3.4), rand() < 0.15 ? (rand() < 0.5 ? 2 : 3) : 0.2 + 0.8 * u, mini ? (rand() < 0.5 ? G.spark6 : G.spark4) : -1, 0.3, mini ? 0.8 : range(0.3, 0.6));
       }
     }
 
@@ -600,7 +606,7 @@
         else bflare[i] = T + range(4, 20);
       }
       if (a < 0.02) continue;
-      const ci = toneIndex(btone[i]);
+      const ci = colourIndex(btone[i]);
       splat(PT.x, PT.y, bz[i], 0.12, ci, a, bgly[i], true);
       if (blayer[i] === 2) { // soft halo around the big foreground sparkles
         for (let h = 0; h < 6; h++) {
@@ -658,7 +664,11 @@
         const tw = Math.sin(T * s.tfreq[i] + s.tph[i]);
         if (tw > 0.55) { g = tw > 0.85 ? G.spark4 : G.spark4o; a = Math.min(1, a * 1.6 + 0.2); }
       }
-      splat(PT.x, PT.y, z, rib === 0 ? 0.7 : 0.4, toneIndex(tone), a, g, true);
+      // two of the helix strands fade into lilac and periwinkle toward the tail
+      // some stars have trails that fade into lilac and periwinkle; on the rest, two strands do
+      const ci = s.cool ? (u > 0.28 ? (rib === 1 || rib === 3 ? PERI : LILAC) : toneIndex(tone))
+        : rib >= 2 && u > 0.3 ? (rib === 2 ? LILAC : PERI) : toneIndex(tone);
+      splat(PT.x, PT.y, z, rib === 0 ? 0.7 : 0.4, ci, a, g, true);
     }
   }
 
@@ -721,7 +731,7 @@
       if (g >= 0) a *= 0.55 + 0.45 * Math.sin(T * 4 + dph[i] * 5);
       else a *= 0.75 + 0.25 * Math.sin(T * 2.5 + dph[i] * 7);
       if (a < 0.02) continue;
-      splat(PT.x, PT.y, dz[i], dw[i], toneIndex(dtone[i]), a, g, true);
+      splat(PT.x, PT.y, dz[i], dw[i], colourIndex(dtone[i]), a, g, true);
     }
   }
 
