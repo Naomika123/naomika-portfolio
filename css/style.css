@@ -153,19 +153,19 @@ h1, h2, h3, p { margin: 0; }
 /* Words to highlight in champagne gold: wrap them in <span class="gold">…</span> */
 .gold { color: var(--gold); font-weight: 600; }
 
-/* Clubs and teams in the about text: a small logo + name in a soft pill.
+/* Clubs and teams in the about text: a small, soft logo + a highlighter-style mark.
    Logos live in assets/images/logos/ */
 .org {
-  display: inline-flex; align-items: center; gap: 0.35em; vertical-align: -0.28em;
-  padding: 0.04em 0.6em 0.04em 0.1em; margin: 0 0.05em; border-radius: 999px;
-  background: color-mix(in srgb, var(--gold) 13%, transparent);
-  border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
-  color: var(--ink); font-weight: 600; line-height: 1.3; white-space: nowrap;
-  transition: transform 0.25s var(--ease-out), box-shadow 0.25s;
+  color: var(--ink); font-weight: 600;
+  background: linear-gradient(transparent 58%, color-mix(in srgb, var(--gold) 34%, transparent) 58%, color-mix(in srgb, var(--gold) 34%, transparent) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  padding: 0 0.12em;
 }
-.org:hover { transform: translateY(-2px); box-shadow: 0 6px 16px color-mix(in srgb, var(--gold) 25%, transparent); }
-.org img { width: 1.3em; height: 1.3em; border-radius: 50%; object-fit: cover; flex: none; }
-@media (max-width: 480px) { .org { white-space: normal; } }
+.org img {
+  display: inline-block; width: 0.95em; height: 0.95em; margin-right: 0.3em; vertical-align: -0.12em;
+  border-radius: 28%; object-fit: cover;
+  filter: saturate(0.55); opacity: 0.8;
+}
 
 /* Section titles in champagne gold, each with a few small star characters (js/ascii-stars.js) */
 .section__title { position: relative; justify-self: start; align-self: start; color: var(--gold); }
