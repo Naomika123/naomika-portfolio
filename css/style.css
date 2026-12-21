@@ -10,7 +10,7 @@
   --ink: #141414;
   --ink-soft: #6c675f;
   --line: #ebe7e0;
-  --gold: #c99a38;           /* matches the shooting stars */
+  --gold: #d9b768;           /* soft champagne gold for titles and highlights */
   --rose: #eca5c4;
   --highlight: #f1ddcf;      /* champagne pink, for selected text */
   --film: #17130f;           /* the film strip */
@@ -19,7 +19,7 @@
   --serif: "Instrument Serif", "Times New Roman", serif;
   --sans: "Manrope", system-ui, sans-serif;
 
-  --max: 1120px;
+  --max: 1440px;
   --pad: clamp(20px, 5vw, 64px);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light;
@@ -30,7 +30,7 @@
   --ink: #f2eee6;
   --ink-soft: #a29c91;
   --line: #2a2724;
-  --gold: #ebc45b;
+  --gold: #f3dc9c;
   --film: #2b2621;
   color-scheme: dark;
 }
@@ -160,7 +160,7 @@ h1, h2, h3, p { margin: 0; }
 .section__title { margin-bottom: 12px; }
 
 /* About */
-.about { max-width: 640px; }
+.about { max-width: none; }
 .about p + p { margin-top: 1em; }
 .about .about__lead { font-family: var(--serif); font-size: 34px; line-height: 1.15; margin-bottom: 0.6em; }
 .about__label { font-size: 15px; font-weight: 700; margin: 36px 0 10px; }
