@@ -7,10 +7,10 @@
    ========================================================================== */
 (function () {
   const CONFIG = {
-    perPixel: 1 / 4200,          // how many stars per square pixel of area
-    brightness: 1.25,            // 0.5 = fainter, 1.5 = brighter
+    perPixel: 1 / 2600,          // how many stars per square pixel of area
+    brightness: 1.4,             // 0.5 = fainter, 1.5 = brighter
     colours: ["#C99A38", "#EBC45B", "#FBE29A", "#FFD5BA", "#F6C4D9", "#ECA5C4", "#B497E8", "#8AA6EE"],
-    parallax: 14,                // px the nearest stars move with the mouse
+    parallax: 10,                // px the nearest stars move with the mouse
   };
   const from = document.getElementById("film");
   const to = document.querySelector(".footer") || document.getElementById("contact");
@@ -51,8 +51,8 @@
       const layer = roll < 0.55 ? 0 : roll < 0.9 ? 1 : 2;
       let x = rand() * W, y = rand() * H;
       if (rand() < 0.3 && stars.length) { const s = stars[Math.floor(rand() * stars.length)]; x = s.x + rr(-60, 60); y = s.y + rr(-40, 40); }
-      const glyph = layer === 0 ? (rand() < 0.7 ? "·" : ".") : layer === 1 ? ["+", "·", "✧", "⋆"][Math.floor(rand() * 4)] : (rand() < 0.6 ? "✦" : "✶");
-      stars.push({ x, y, layer, glyph, size: [9, 11, 14][layer] * rr(0.85, 1.2),
+      const glyph = layer === 0 ? (rand() < 0.7 ? "." : "·") : layer === 1 ? ["+", "·", "✧", "."][Math.floor(rand() * 4)] : (rand() < 0.6 ? "✦" : "✶");
+      stars.push({ x, y, layer, glyph, size: [8, 9, 10][layer],
         colour: CONFIG.colours[Math.floor(rand() * CONFIG.colours.length)],
         a: [rr(0.3, 0.55), rr(0.45, 0.8), rr(0.7, 1)][layer], f: rr(0.5, 2.6), p: rand() * 6.28, amp: rr(0.15, 0.55) });
     }
@@ -62,7 +62,7 @@
       const cx = rr(0.05, 0.95) * W, cy = rr(0.08, 0.92) * H, m = 4 + Math.floor(rand() * 4);
       let prev = null;
       for (let j = 0; j < m; j++) {
-        const s = { x: cx + rr(-110, 110), y: cy + rr(-70, 70), layer: 1, glyph: j === 0 ? "✦" : "⋆", size: j === 0 ? 13 : 10,
+        const s = { x: cx + rr(-110, 110), y: cy + rr(-70, 70), layer: 1, glyph: j === 0 ? "✦" : "+", size: 9,
           colour: CONFIG.colours[Math.floor(rand() * 3)], a: rr(0.55, 0.85), f: rr(0.5, 2), p: rand() * 6.28, amp: 0.3 };
         stars.push(s);
         if (prev) lines.push([prev, s]);
@@ -88,9 +88,16 @@
       const tw = reduce ? 1 : 1 - s.amp + s.amp * (0.5 + 0.5 * Math.sin(t * s.f + s.p));
       ctx.globalAlpha = Math.min(1, s.a * tw * k);
       ctx.fillStyle = s.colour;
-      ctx.font = `${s.size.toFixed(1)}px "Segoe UI Symbol", "Apple Symbols", ui-monospace, monospace`;
+      ctx.font = `${s.size}px ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace`;
       const o = off(s.layer);
-      ctx.fillText(s.glyph, s.x + mouse.x * o, s.y + mouse.y * o);
+      // snap to the same 6 × 10 px character grid as the hero sky
+      const px = Math.round((s.x + mouse.x * o) / 6) * 6, py = Math.round((s.y + mouse.y * o) / 10) * 10;
+      ctx.fillText(s.glyph, px, py);
+      if (s.layer === 2) { // faint dots around the bigger sparkles, like in the hero
+        const a = ctx.globalAlpha; ctx.globalAlpha = a * 0.25; ctx.font = "8px ui-monospace, monospace";
+        ctx.fillText(".", px - 9, py); ctx.fillText(".", px + 9, py); ctx.fillText(".", px, py - 10); ctx.fillText(".", px, py + 10);
+        ctx.globalAlpha = a;
+      }
     }
     ctx.globalAlpha = 1;
   }
