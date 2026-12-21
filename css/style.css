@@ -230,6 +230,16 @@ h1, h2, h3, p { margin: 0; }
 .project img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; margin-bottom: 16px; background: var(--line); }
 .project h3 { font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.1; margin-bottom: 6px; }
 .project p { font-size: 15px; color: var(--ink-soft); }
+/* The small line under a project's name (h4), in the caption font and pale champagne */
+.project h4, .peek__award { font-family: var(--sans); font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--gold); margin: 0 0 8px; }
+.peek__award { font-size: 16px; margin-top: -4px; }
+
+/* Highlighter mark for words to emphasise: wrap them in <mark class="hl">…</mark> */
+.hl, .org {
+  background: linear-gradient(transparent 58%, color-mix(in srgb, var(--gold) 34%, transparent) 58%, color-mix(in srgb, var(--gold) 34%, transparent) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.hl { color: var(--ink); font-weight: 600; padding: 0 0.1em; }
 
 /* ---------- Project pop-up (like opening a page in Notion) ---------- */
 .peek { position: fixed; inset: 0; z-index: 250; display: flex; align-items: flex-start; justify-content: center; padding: 6vh 20px; overflow-y: auto; background: rgba(15, 14, 13, 0.42); animation: fade-in 0.25s ease; }

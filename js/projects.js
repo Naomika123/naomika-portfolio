@@ -19,7 +19,11 @@
     cover.innerHTML = "";
     if (img) cover.append(img.cloneNode());
     title.textContent = card.querySelector("h3").textContent;
-    line.textContent = card.querySelector("p").textContent;
+    line.innerHTML = card.querySelector("p").innerHTML;
+    // the small line under the name (an <h4> on the card), if there is one
+    const award = document.getElementById("peek-award"), h4 = card.querySelector("h4");
+    award.textContent = h4 ? h4.textContent.trim() : "";
+    award.hidden = !h4 || !award.textContent;
     details.innerHTML = card.querySelector(".project__details").innerHTML;
     peek.hidden = false;
     peek.scrollTop = 0;
