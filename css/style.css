@@ -155,23 +155,28 @@ h1, h2, h3, p { margin: 0; }
 
 /* Section titles in champagne gold, each with a few small star characters (js/ascii-stars.js) */
 .section__title { position: relative; justify-self: start; align-self: start; color: var(--gold); }
-.title-stars { display: inline-flex; align-items: center; margin-left: 0.5em; vertical-align: 0.32em; font-size: 0.3em; letter-spacing: 0.04em; white-space: pre; pointer-events: none; user-select: none; font-family: "Segoe UI Symbol", "Apple Symbols", system-ui, sans-serif; color: var(--accent, var(--rose-star)); }
-.title-stars .big { color: var(--title); font-size: 1.35em; }
+.title-stars { position: absolute; left: calc(100% + 0.14em); top: 0.02em; font-size: 1.3em; width: 1.1em; height: 0.8em; pointer-events: none; user-select: none; }
+.title-stars span { position: absolute; line-height: 1; font-family: "Segoe UI Symbol", "Apple Symbols", system-ui, sans-serif; color: var(--accent); text-shadow: 0 0 10px color-mix(in srgb, var(--accent) 55%, transparent); }
+.title-stars .t { color: var(--title); text-shadow: 0 0 12px color-mix(in srgb, var(--title) 60%, transparent); }
 
-/* Section title colours: each title gets its own shade from the star palette,
-   plus an accent colour for the small bits in its star arrangement */
-:root { --rose-star: #ECA5C4; }
-.section__title { color: var(--title, var(--gold)); }
-#about    { --title: #D4AE5A; --accent: #ECA5C4; }
-#work     { --title: #DE93B3; --accent: #E8B45C; }
-#projects { --title: #E39B74; --accent: #E6A9C2; }
-#film     { --title: #D6B24F; --accent: #E8A07A; }
-#contact  { --title: #D88AA2; --accent: #D9B768; }
-[data-theme="dark"] #about    { --title: #F3DC9C; --accent: #F6C4D9; }
-[data-theme="dark"] #work     { --title: #F6C4D9; --accent: #FBE29A; }
-[data-theme="dark"] #projects { --title: #FFD5BA; --accent: #F6C4D9; }
-[data-theme="dark"] #film     { --title: #FBE29A; --accent: #FFD5BA; }
-[data-theme="dark"] #contact  { --title: #ECA5C4; --accent: #F3DC9C; }
+/* Section title colours: each title has its own colour from the star palette,
+   a soft offset shadow in its accent colour, and a glow underneath for depth */
+.section__title {
+  color: var(--title, var(--gold));
+  text-shadow:
+    0.035em 0.04em 0 color-mix(in srgb, var(--accent) 38%, transparent),
+    0 0.12em 0.32em color-mix(in srgb, var(--title) 28%, transparent);
+}
+#about    { --title: #D6A63C; --accent: #EE9CC0; }
+#work     { --title: #E27AA7; --accent: #F0BC63; }
+#projects { --title: #EC8A57; --accent: #E89AC0; }
+#film     { --title: #A983CF; --accent: #F0B07E; }
+#contact  { --title: #7E9FDB; --accent: #F0B85E; }
+[data-theme="dark"] #about    { --title: #F3D07E; --accent: #F6B2D0; }
+[data-theme="dark"] #work     { --title: #F5A8C8; --accent: #FBE29A; }
+[data-theme="dark"] #projects { --title: #FFB98F; --accent: #F6C4D9; }
+[data-theme="dark"] #film     { --title: #CFB2EE; --accent: #FFD5BA; }
+[data-theme="dark"] #contact  { --title: #B5CBF3; --accent: #FBE29A; }
 .section__title { margin-bottom: 12px; }
 
 /* About */
