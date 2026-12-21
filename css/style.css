@@ -149,6 +149,17 @@ h1, h2, h3, p { margin: 0; }
   font-size: clamp(40px, 4.4vw, 56px); line-height: 1;
 }
 .section__body { grid-column: 2; }
+
+/* Words to highlight in champagne gold: wrap them in <span class="gold">…</span> */
+.gold { color: var(--gold); font-weight: 600; }
+
+/* Section titles in champagne gold, each with a small still ASCII star (js/ascii-stars.js) */
+.section__title { position: relative; justify-self: start; align-self: start; color: var(--gold); }
+.ascii-star {
+  position: absolute; left: calc(100% + 2px); top: -0.6em;
+  margin: 0; font: 700 9px/0.8 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0; white-space: pre; pointer-events: none; user-select: none;
+}
 .section__title + .section__body { padding-top: 10px; }
 
 /* About */
