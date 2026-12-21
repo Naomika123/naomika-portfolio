@@ -98,24 +98,72 @@
     <!-- ================= PROJECTS ================= -->
     <section class="section" id="projects">
       <h2 class="section__title">projects</h2>
-      <div class="section__body projects">
-        <article class="project">
-          <img src="assets/images/project-1.svg" alt="Screenshot of project one" loading="lazy" />
-          <h3>ROM Explorer</h3>
-          <p>The problem you set out to solve, how you built it, and what happened. Numbers help.</p>
-          <p class="project__links"><a href="#" target="_blank" rel="noopener">Code</a><a href="#" target="_blank" rel="noopener">Live demo</a></p>
+      <p class="section__body projects__hint">click a card to flip it over.</p>
+      <!-- Each card has a front (picture + one line) and a back (the details).
+           Click or press Enter on a card to flip it. -->
+      <div class="projects">
+        <article class="project" tabindex="0" role="button" aria-pressed="false" aria-label="ROM Explorer: flip for details">
+          <div class="project__inner">
+            <div class="project__face project__front">
+              <img src="assets/images/project-1.svg" alt="Screenshot of ROM Explorer" loading="lazy" />
+              <h3>ROM Explorer</h3>
+              <p>One line about what it is.</p>
+              <span class="project__flip" aria-hidden="true">more ↻</span>
+            </div>
+            <div class="project__face project__back">
+              <h3>ROM Explorer</h3>
+              <dl>
+                <dt>the problem</dt><dd>What you set out to solve, and who it was for.</dd>
+                <dt>what i built</dt><dd>How it works and the tools you used.</dd>
+                <dt>what happened</dt><dd>The result, or what you learned. Numbers help.</dd>
+              </dl>
+              <p class="project__tags">Tool, Tool, Tool</p>
+              <p class="project__links"><a href="#" target="_blank" rel="noopener">Code</a><a href="#" target="_blank" rel="noopener">Live demo</a></p>
+              <span class="project__flip" aria-hidden="true">back ↻</span>
+            </div>
+          </div>
         </article>
-        <article class="project">
-          <img src="assets/images/project-2.svg" alt="Screenshot of project two" loading="lazy" />
-          <h3>AADCO Auto Parts</h3>
-          <p>The problem you set out to solve, how you built it, and what happened. Numbers help.</p>
-          <p class="project__links"><a href="#" target="_blank" rel="noopener">Code</a></p>
+        <article class="project" tabindex="0" role="button" aria-pressed="false" aria-label="AADCO Auto Parts: flip for details">
+          <div class="project__inner">
+            <div class="project__face project__front">
+              <img src="assets/images/project-2.svg" alt="Screenshot of AADCO Auto Parts" loading="lazy" />
+              <h3>AADCO Auto Parts</h3>
+              <p>One line about what it is.</p>
+              <span class="project__flip" aria-hidden="true">more ↻</span>
+            </div>
+            <div class="project__face project__back">
+              <h3>AADCO Auto Parts</h3>
+              <dl>
+                <dt>the problem</dt><dd>What you set out to solve, and who it was for.</dd>
+                <dt>what i built</dt><dd>How it works and the tools you used.</dd>
+                <dt>what happened</dt><dd>The result, or what you learned. Numbers help.</dd>
+              </dl>
+              <p class="project__tags">Tool, Tool, Tool</p>
+              <p class="project__links"><a href="#" target="_blank" rel="noopener">Code</a></p>
+              <span class="project__flip" aria-hidden="true">back ↻</span>
+            </div>
+          </div>
         </article>
-        <article class="project">
-          <img src="assets/images/project-3.svg" alt="Photo of project three" loading="lazy" />
-          <h3>Pathwaze</h3>
-          <p>The problem you set out to solve, how you built it, and what happened. Numbers help.</p>
-          <p class="project__links"><a href="#" target="_blank" rel="noopener">Photos</a></p>
+        <article class="project" tabindex="0" role="button" aria-pressed="false" aria-label="Pathwaze: flip for details">
+          <div class="project__inner">
+            <div class="project__face project__front">
+              <img src="assets/images/project-3.svg" alt="Screenshot of Pathwaze" loading="lazy" />
+              <h3>Pathwaze</h3>
+              <p>One line about what it is.</p>
+              <span class="project__flip" aria-hidden="true">more ↻</span>
+            </div>
+            <div class="project__face project__back">
+              <h3>Pathwaze</h3>
+              <dl>
+                <dt>the problem</dt><dd>What you set out to solve, and who it was for.</dd>
+                <dt>what i built</dt><dd>How it works and the tools you used.</dd>
+                <dt>what happened</dt><dd>The result, or what you learned. Numbers help.</dd>
+              </dl>
+              <p class="project__tags">Tool, Tool, Tool</p>
+              <p class="project__links"><a href="#" target="_blank" rel="noopener">Photos</a></p>
+              <span class="project__flip" aria-hidden="true">back ↻</span>
+            </div>
+          </div>
         </article>
       </div>
     </section>
@@ -182,5 +230,6 @@
   <script src="js/filmroll.js"></script>
   <script src="js/main.js"></script>
   <script src="js/ascii-stars.js"></script>
+  <script src="js/projects.js"></script>
 </body>
 </html>
