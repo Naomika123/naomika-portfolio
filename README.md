@@ -42,7 +42,7 @@ If the site is on GitHub Pages, every commit to `main` goes live in a minute or 
 ## Make it yours (checklist)
 
 1. **Words:** edit `index.html` (search for "Your Role", "Company", "Project", "you@example.com", "your-handle").
-2. **Film roll photos:** put photos in `assets/gallery/` and update each `<img src>`, `alt` and `data-caption`. Landscape JPG or WebP around 1200px wide works best. Add or remove `<li class="frame">` items freely.
+2. **Film roll photos:** put photos in `assets/gallery/` and update each `<img src>`, `alt` and `data-caption`. JPG around 1600px on the long side works best (portrait photos get cropped to the frame, but open in full when clicked). Add or remove `<li class="frame">` items freely.
 3. **Project images:** replace `assets/images/project-1.svg` etc.
 4. **Resume:** add `assets/resume.pdf` (the contact section links to it).
 
