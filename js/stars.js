@@ -34,9 +34,9 @@
     camera: { fov: 1.0, parallaxX: 0.55, parallaxY: 0.35, ease: 0.045 },
     desktop: { font: 9, cellW: 6, cellH: 10, maxStars: 6, starPoints: 1400, trailPoints: 900, background: 360, dust: 1800, fps: 60 },
     mobile:  { font: 8, cellW: 5, cellH: 9,  maxStars: 3, starPoints: 900,  trailPoints: 520, background: 250, dust: 700,  fps: 30 },
-    spawnEvery: [1.7, 3.4],               // seconds between new stars after the intro
+    spawnEvery: [2.2, 3.4],               // seconds between new stars after the intro
     clearCentre: 0.78,                    // how much the middle (behind the name) is faded, 0 to 1
-    cursorRadius: 110,                    // px around the cursor that particles drift away from
+    cursorRadius: 200,                    // px around the cursor that particles drift away from
   };
 
   /* ------------------------------------------------------------------------
