@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Naomika Rohra</title>
   <meta name="description" content="Naomika Rohra: systems design engineering @ uwaterloo, seeking summer '27 internships" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#100f0e" />
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,8 +16,8 @@
   <script>
     (function () {
       var d = document.documentElement, t = d.getAttribute("data-theme");
-      try { t = t || localStorage.getItem("naomi-theme"); } catch (e) {}
-      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      try { t = t || localStorage.getItem("naomi-theme-v2"); } catch (e) {}
+      if (!t) t = "dark"; // the site opens in dark mode unless the visitor picked light
       d.setAttribute("data-theme", t);
       d.classList.add("js");
     })();
