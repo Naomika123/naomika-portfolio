@@ -266,6 +266,8 @@ h1, h2, h3, p { margin: 0; }
 .project__video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; pointer-events: none; }
 .project__video:has(video) { background: #fff; }
 .peek__slide video { object-fit: contain; background: #fff; }
+/* Pictures in the pop-up are shown whole (not cropped) on a soft backdrop */
+.peek__slide img { object-fit: contain; background: color-mix(in srgb, var(--ink) 6%, var(--bg)); }
 .doc-link { display: inline-block; margin-top: 10px; font-weight: 600; color: #E27AA7; text-decoration: none;
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.3s var(--ease-out); }
 .doc-link:hover { background-size: 100% 1px; }
