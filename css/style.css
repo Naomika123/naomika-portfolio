@@ -268,7 +268,7 @@ h1, h2, h3, p { margin: 0; }
 .peek__slide video { object-fit: contain; background: #fff; }
 /* Pictures in the pop-up are shown whole (not cropped) on a soft backdrop */
 .peek__slide img { object-fit: contain; background: color-mix(in srgb, var(--ink) 6%, var(--bg)); }
-.doc-link { display: inline-block; margin-top: 10px; font-weight: 600; color: #E27AA7; text-decoration: none;
+.doc-link { display: inline-block; font-weight: 600; color: #E27AA7; text-decoration: none;
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.3s var(--ease-out); }
 .doc-link:hover { background-size: 100% 1px; }
 [data-theme="dark"] .doc-link { color: #F5A8C8; }
