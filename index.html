@@ -17,7 +17,7 @@
     (function () {
       var d = document.documentElement, t = d.getAttribute("data-theme");
       try { t = t || localStorage.getItem("naomi-theme-v2"); } catch (e) {}
-      if (!t) t = "dark"; // the site opens in dark mode unless the visitor picked light
+      if (!t) t = "dark"; 
       d.setAttribute("data-theme", t);
       d.classList.add("js");
     })();
@@ -113,9 +113,9 @@
           <span class="project__open" aria-hidden="true">open ↗</span>
           <div class="project__details" hidden>
             <dl>
-              <dt>the problem</dt><dd>What you set out to solve, and who it was for.</dd>
-              <dt>what i built</dt><dd>How it works and the tools you used.</dd>
-              <dt>what happened</dt><dd>The result, or what you learned. Numbers help.</dd>
+              <dt>the problem</dt><dd>with 18 million artifacts across 40 galleries, navigating the ROM can be overwhelming, especially for visitors facing language and accessibility barriers. as toronto sees greater immigration and the population diversifies and embraces 21st-century technology, the ROM has many opportunities to adapt to its evolving visitor base.  through firsthand exploration of the museum, employee surveys, visitor feedback and an interview with Kelly Harper, VP of Visitor Experience, I identified gaps in navigation, accessibility and visitor engagement.</dd>
+              <dt>what i built</dt><dd>i designed ROM Explorer, an app concept that generates personalized routes based on visitors' interests and accessibility needs, provides real-time directions and offers multilingual audio and visual tours. beyond designing the app, i developed a 20-page strategic plan outlining its functionality, implementation roadmap, budget, marketing strategy and projected return on investment over two years.</dd>
+              <dt>what happened</dt><dd>i pitched the solution at DECA's 2025 international career development conference, placing 2nd internationally among 1,000+ competing projects in hospitality and tourism operations research. this project taught me how to turn real user problems into a design solution while balancing accessibility, technical feasibility and business objectives.</dd>
             </dl>
             <p class="project__tags">Tool, Tool, Tool</p>
             <p class="project__links"><a href="#" target="_blank" rel="noopener">Code</a><a href="#" target="_blank" rel="noopener">Live demo</a></p>
