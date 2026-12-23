@@ -1,5 +1,4 @@
 # Naomika Rohra — portfolio
-*not the repo that gets deployed 
 
 A hand-built static site in plain HTML, CSS and JavaScript with no build step and no framework.
 
@@ -32,3 +31,16 @@ naomika-portfolio/
 │   └── gallery/        ← film roll photos
 └── README.md
 ```
+
+## Preview locally
+
+```bash
+cd naomika-portfolio
+python3 -m http.server 8000     # then open http://localhost:8000
+```
+
+## Deploy (free)
+
+- **GitHub Pages:** go to the repo's **Settings → Pages**. Choose **Deploy from a branch**, then **main** and **/ (root)**, and click **Save**. The site goes live at `https://naomika123.github.io/naomika-portfolio/`.
+- **Vercel:** go to https://vercel.com/new, import the repo, choose the **Other** preset and click Deploy.
+- **Netlify:** go to https://app.netlify.com/start and import the repo. Leave the build command empty, set the publish directory to `.` and deploy.

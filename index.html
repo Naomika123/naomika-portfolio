@@ -17,7 +17,7 @@
     (function () {
       var d = document.documentElement, t = d.getAttribute("data-theme");
       try { t = t || localStorage.getItem("naomi-theme-v2"); } catch (e) {}
-      if (!t) t = "dark"; 
+      if (!t) t = "dark"; // the site opens in dark mode unless the visitor picked light
       d.setAttribute("data-theme", t);
       d.classList.add("js");
     })();
@@ -109,17 +109,17 @@
           <img src="assets/images/project-1.svg" alt="Screenshot of ROM Explorer" loading="lazy" />
           <h3>ROM Explorer</h3>
           <h4> DECA ICDC 2025 Grand Champion </h4>
-          <p>designed and built an AI-powered wayfinding app for the <mark class="hl">royal ontario museum</mark> that generates personalized routes and multilingual audio/visual tours so visitors facing accessibility barriers can find their way through the museum. </p>
+          <p>designed an AI-powered wayfinding app for the <mark class="hl">royal ontario museum</mark> that generates personalized routes and multilingual audio/visual tours so visitors facing accessibility barriers can find their way through the museum. </p>
           <span class="project__open" aria-hidden="true">open ↗</span>
           <div class="project__details" hidden>
             <dl>
-              <dt>the problem</dt><dd>with 18 million artifacts across 40 galleries, navigating the ROM can be overwhelming, especially for visitors facing language and accessibility barriers. as toronto sees greater immigration and the population diversifies and embraces 21st-century technology, the ROM has many opportunities to adapt to its evolving visitor base.  through firsthand exploration of the museum, employee surveys, visitor feedback and an interview with Kelly Harper, VP of Visitor Experience, I identified gaps in navigation, accessibility and visitor engagement.</dd>
-              <dt>what i built</dt><dd>i designed ROM Explorer, an app concept that generates personalized routes based on visitors' interests and accessibility needs, provides real-time directions and offers multilingual audio and visual tours. beyond designing the app, i developed a 20-page strategic plan outlining its functionality, implementation roadmap, budget, marketing strategy and projected return on investment over two years.</dd>
+              <dt>the problem</dt><dd>with 18 million artifacts across 40 galleries, navigating the ROM can be overwhelming, especially for visitors facing language and accessibility barriers. as toronto sees greater immigration and the population diversifies and embraces 21st-century technology, the ROM has many opportunities to adapt to its evolving visitor base.  through firsthand exploration of the museum, employee surveys, visitor feedback and an interview with Kelly Harper, VP of visitor experience, i identified several gaps pertaining to navigation, accessibility and visitor engagement.</dd>
+              <dt>what i built</dt><dd>i designed ROM Explorer, an app concept that generates personalized routes based on visitors' interests and accessibility needs, provides real-time directions and offers multilingual audio and visual tours. beyond designing the app, i developed a 20-page strategic plan outlining its functionality, implementation roadmap, budget, marketing strategy and projected return on investment over two years.
+              <br><a class="doc-link" href="https://drive.google.com/file/d/1nAME-3nlf3TuQafyiBCgdKUF8wkO2XDD/view?usp=sharing" target="_blank" rel="noopener">report ↗</a></dd>
               <dt>what happened</dt><dd>i pitched the solution at DECA's 2025 international career development conference, placing 2nd internationally among 1,000+ competing projects in hospitality and tourism operations research. this project taught me how to turn real user problems into a design solution while balancing accessibility, technical feasibility and business objectives.</dd>
             </dl>
             <p class="project__tags">Tool, Tool, Tool</p>
-            <p class="project__links"><a href="#" target="_blank" rel="noopener">Code</a><a href="#" target="_blank" rel="noopener">Live demo</a></p>
-            <p class="project__credit">museum photos in the video: Wikimedia Commons (Raysonho, Daniel MacDonald, Benson Kua, Maria Vasserman, Daderot and others), CC0 / CC BY / CC BY-SA.</p>
+            <p class="project__links"><a href="#" target="_blank" rel="noopener">Code</a><a href="#" target="_blank" rel="noopener">Live demo</a></p> 
           </div>
         </article>
         <article class="project" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open AADCO Auto Parts">
@@ -181,14 +181,14 @@
       <div class="strip" id="strip" tabindex="0" aria-label="Film strip of photos. Use the left and right arrow keys to scroll.">
         <ul class="strip__track" id="strip-track">
           <!-- Your photos (assets/gallery/). To add one, copy a line and change src, alt and data-caption. -->
-          <li class="frame"><img src="assets/gallery/photo-12.jpg" alt="Two friends at a table in a busy food hall, making peace signs" data-caption="the ideas clinic" draggable="false" loading="lazy" /><span>1</span></li>
+          <li class="frame"><img src="assets/gallery/photo-12.jpg" alt="Two friends at a table in a busy food hall, making peace signs" data-caption="first day of classes at waterloo" draggable="false" loading="lazy" /><span>1</span></li>
           <li class="frame"><img src="assets/gallery/photo-01.jpg" alt="Waterloo Engineering sign lit up pink against a blue evening sky" data-caption="the iconic sign!" draggable="false" loading="lazy" /><span>2</span></li>
           <li class="frame"><img src="assets/gallery/photo-02.jpg" alt="A fluffy golden puppy wrapped in a grey blanket by a fireplace" data-caption="coco ❤" draggable="false" loading="lazy" /><span>3</span></li>
           <li class="frame"><img src="assets/gallery/photo-03.jpg" alt="A big group of friends posing together at night" data-caption="halloween" draggable="false" loading="lazy" /><span>4</span></li>
           <li class="frame"><img src="assets/gallery/photo-04.jpg" alt="A wall-sized collage of hand-painted word signs, one reading If you're looking for a sign, this is it" data-caption="saw this at a market in ATL" draggable="false" loading="lazy" /><span>5</span></li>
           <li class="frame"><img src="assets/gallery/photo-05.jpg" alt="A performer singing at a keyboard on a hazy, purple-lit stage" data-caption="daniel caesar summer '26" draggable="false" loading="lazy" /><span>6</span></li>
           <li class="frame"><img src="assets/gallery/photo-06.jpg" alt="Friends in blue graduation gowns and caps posing at the ceremony" data-caption="highschool graduation" draggable="false" loading="lazy" /><span>7</span></li>
-          <li class="frame"><img src="assets/gallery/photo-07.jpg" alt="A garden pergola strung with warm lights, surrounded by trees at dusk" data-caption="dreamy backyard" draggable="false" loading="lazy" /><span>8</span></li>
+          <li class="frame"><img src="assets/gallery/photo-07.jpg" alt="A garden pergola strung with warm lights, surrounded by trees at dusk" data-caption="soo dreamy" draggable="false" loading="lazy" /><span>8</span></li>
           <li class="frame"><img src="assets/gallery/photo-08.jpg" alt="A room covered floor to ceiling in Wanted posters" data-caption="harry potter" draggable="false" loading="lazy" /><span>9</span></li>
           <li class="frame"><img src="assets/gallery/photo-09.jpg" alt="Giant lily pads floating in a greenhouse pond" data-caption="aquarium" draggable="false" loading="lazy" /><span>10</span></li>
           <li class="frame"><img src="assets/gallery/photo-10.jpg" alt="Six friends dressed up, posing on a porch at night" data-caption="all smiles" draggable="false" loading="lazy" /><span>11</span></li>
