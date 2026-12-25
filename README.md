@@ -1,4 +1,4 @@
-# Naomika Rohra — portfolio
+# Naomika Rohra - Portfolio
 
 A static site in plain HTML, CSS and JavaScript with no build step and no framework.
 
